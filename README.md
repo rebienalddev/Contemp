@@ -2,9 +2,7 @@
 
 An interactive educational website about globalization and its influence on the Philippines.
 
-## Open locally
-
-Open `index.html` in a modern web browser. The site uses plain HTML, CSS, and JavaScript and does not require a build step.
+https://rebienalddev.github.io/Contemp/
 
 ## Contents
 
