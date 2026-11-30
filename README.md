@@ -1,7 +1,5 @@
 # The Contemporary World
 
-An interactive educational website about globalization and its influence on the Philippines.
-
 https://rebienalddev.github.io/Contemp/
 
 ## Contents
