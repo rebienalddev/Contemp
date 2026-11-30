@@ -61,7 +61,7 @@
 
   /* ---------- Sections dropdown ---------- */
   const trigger = $('#sectionTrigger');
-  const hasMenu = trigger ? trigger.closest('.nav__has-menu') : null;
+  const hasMenu = trigger ? trigger.closest('.nav_has-menu') : null;
 
   function closeMenu() {
     if (!hasMenu || !trigger) return;
@@ -185,7 +185,7 @@
   const timeline = $('#timeline');
   if (timeline) {
     const tabs = $$('.tl', timeline);
-    const panels = $$('.timeline__content', timeline);
+    const panels = $$('.timeline_content', timeline);
 
     function selectTab(index, focus) {
       tabs.forEach((tab, i) => {
@@ -243,8 +243,8 @@
       btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label', 'Goal ' + goal.n + ': ' + goal.name);
       btn.innerHTML =
-        '<span class="sdg-tile__num">' + goal.n + '</span>' +
-        '<span class="sdg-tile__name">' + goal.name + '</span>';
+        '<span class="sdg-tile_num">' + goal.n + '</span>' +
+        '<span class="sdg-tile_name">' + goal.name + '</span>';
       btn.addEventListener('click', () => selectGoal(goal, btn));
       grid.appendChild(btn);
     });
@@ -258,12 +258,12 @@
       btn.setAttribute('aria-pressed', 'true');
 
       detail.innerHTML =
-        '<div class="sdg-detail__head">' +
-          '<span class="sdg-detail__num">' + goal.n + '</span>' +
+        '<div class="sdg-detail_head">' +
+          '<span class="sdg-detail_num">' + goal.n + '</span>' +
           '<div><h3>' + goal.name + '</h3>' +
-          '<p class="sdg-detail__status">' + goal.status + '</p></div>' +
+          '<p class="sdg-detail_status">' + goal.status + '</p></div>' +
         '</div>' +
-        '<p class="sdg-detail__body">' + goal.desc + '</p>';
+        '<p class="sdg-detail_body">' + goal.desc + '</p>';
     }
 
     const firstTile = $('.sdg-tile', grid);
@@ -387,7 +387,7 @@
       item.options.forEach((text, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'quiz__option';
+        btn.className = 'quiz_option';
         btn.innerHTML = '<span class="k">' + String.fromCharCode(65 + i) + '</span><span>' + text + '</span>';
         btn.addEventListener('click', () => choose(i, btn));
         optsEl.appendChild(btn);
@@ -398,7 +398,7 @@
       if (answered) return;
       answered = true;
       const item = questions[index];
-      const buttons = $$('.quiz__option', optsEl);
+      const buttons = $$('.quiz_option', optsEl);
       buttons.forEach((b) => { b.disabled = true; });
 
       const correct = i === item.answer;
