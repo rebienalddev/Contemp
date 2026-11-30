@@ -1,6 +1,4 @@
-/* =========================================================
-   The Contemporary World: interactions
-   ========================================================= */
+
 (function () {
   'use strict';
 
@@ -8,7 +6,6 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Header shadow + read progress + to-top ---------- */
   const header = $('#siteHeader');
   const progress = $('#readProgress');
   const toTop = $('#toTop');
@@ -59,7 +56,6 @@
     window.addEventListener('resize', () => { if (window.innerWidth > 980) closeNav(); });
   }
 
-  /* ---------- Sections dropdown ---------- */
   const trigger = $('#sectionTrigger');
   const hasMenu = trigger ? trigger.closest('.nav_has-menu') : null;
 
@@ -100,7 +96,6 @@
       else break;
     }
 
-    // near top of page -> home
     const intro = document.getElementById('introduction');
     if (intro && y + offset < intro.getBoundingClientRect().top + y) current = 'home';
 
@@ -142,7 +137,6 @@
     $$('.chart').forEach((c) => c.classList.add('is-in'));
   }
 
-  /* ---------- Counters ---------- */
   function animateCount(el) {
     const target = parseFloat(el.dataset.count || '0');
     const decimals = parseInt(el.dataset.decimals || '0', 10);
@@ -181,7 +175,6 @@
     counters.forEach(animateCount);
   }
 
-  /* ---------- Timeline ---------- */
   const timeline = $('#timeline');
   if (timeline) {
     const tabs = $$('.tl', timeline);
@@ -450,6 +443,5 @@
     render();
   }
 
-  /* ---------- Init ---------- */
   onScroll();
 })();
